@@ -1,0 +1,36 @@
+{
+  "name": "sales-tool-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "electron:build": "tsc -p electron/tsconfig.json",
+    "electron:tsc": "tsc -p electron/tsconfig.json",
+    "electron": "electron dist-electron/main.js",
+    "electron:dev": "concurrently \"npm run dev\" \"npm run electron:build && wait-on http://localhost:3000 && electron dist-electron/main.js\""
+  },
+  "dependencies": {
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/electron": "^1.4.38",
+    "@types/lowdb": "^1.0.15",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "electron": "^40.8.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "lowdb": "^7.0.1",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.4"
+  }
+}
