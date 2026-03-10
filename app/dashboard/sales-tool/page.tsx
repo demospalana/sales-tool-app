@@ -20,19 +20,30 @@ export default function SalesToolPage() {
   // Dev fallback for window.api
   useEffect(() => {
     if (typeof window !== "undefined" && !window.api) {
-      window.api = {
+        window.api = {
         saveSales: async (sales: Sale[]) => {
-          console.log("Simulated save:", sales);
-          return true;
+            console.log("Simulated save:", sales);
+            return true;
         },
         getSales: async () => {
-          return [];
+            return [];
         },
         deleteSale: async (sale: Sale) => {
-          console.log("Simulated delete:", sale);
-          return true;
+            console.log("Simulated delete:", sale);
+            return true;
         },
-      };
+
+        // new functions for login/register
+        registerUser: async () => {
+            console.log("Simulated register");
+            return { success: true };
+        },
+
+        loginUser: async () => {
+            console.log("Simulated login");
+            return { success: true };
+        },
+        };
     }
   }, []);
 

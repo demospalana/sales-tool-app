@@ -1,8 +1,16 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "types": ["node", "electron"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "types": [
+      "node",
+      "electron"
+    ],
+    "outDir": "../dist-electron",
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -21,9 +29,15 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
-      "@/_utils/*": ["app/dashboard/_utils/*"],
-      "@/_components/*": ["app/dashboard/_components/*"],
+      "@/*": [
+        "./*"
+      ],
+      "@/_utils/*": [
+        "app/dashboard/_utils/*"
+      ],
+      "@/_components/*": [
+        "app/dashboard/_components/*"
+      ]
     }
   },
   "include": [
@@ -33,7 +47,11 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts",
-    "app/dashboard/_types/types.d.ts"
+    "app/dashboard/_types/types.d.ts",
+    "out/types/**/*.ts",
+    "out/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

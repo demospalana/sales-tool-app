@@ -1,7 +1,10 @@
 {
   "name": "sales-tool-app",
   "version": "0.1.0",
+  "description": "Sales Tool App built with Next.js and Electron",
+  "author": "Demos Palana <demosp.work@gmail.com>",
   "private": true,
+  "main": "dist-electron/main.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,9 +12,11 @@
     "electron:build": "tsc -p electron/tsconfig.json",
     "electron:tsc": "tsc -p electron/tsconfig.json",
     "electron": "electron dist-electron/main.js",
-    "electron:dev": "concurrently \"npm run dev\" \"npm run electron:build && wait-on http://localhost:3000 && electron dist-electron/main.js\""
+    "electron:dev": "concurrently \"npm run dev\" \"npm run electron:build && wait-on http://localhost:3000 && electron dist-electron/main.js\"",
+    "electron:package": "npm run build && npm run electron:build && electron-builder"
   },
   "dependencies": {
+    "lowdb": "^7.0.1",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"
@@ -25,12 +30,44 @@
     "@types/react-dom": "^19",
     "concurrently": "^9.2.1",
     "electron": "^40.8.0",
+    "electron-builder": "^24.13.3",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
-    "lowdb": "^7.0.1",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.demos.sales-tool",
+    "productName": "Sales Tool",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "out/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "public",
+        "to": "public"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sales Tool",
+      "uninstallDisplayName": "Sales Tool"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "out/_next/static/**"
+    ]
   }
 }
