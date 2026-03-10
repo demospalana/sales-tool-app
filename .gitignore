@@ -43,3 +43,7 @@ next-env.d.ts
 # Node / Next / Electron builds
 /dist
 /dist-electron
+dist/
+dist-electron/
+.next/
+out/
